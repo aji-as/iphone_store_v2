@@ -1,0 +1,266 @@
+{% extends 'items\base.html' %}
+{% load humanize %}
+
+{% block content %}
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-r from-[#04243e] to-[#2a5a8a] text-white py-16 md:py-20">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+      <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">iPhone Terbaik dengan Harga Terjangkau</h1>
+      <p class="text-lg md:text-xl mb-8 max-w-3xl mx-auto">Temukan iPhone impian Anda dengan kualitas terjamin dan layanan pelanggan yang ramah</p>
+      <div class="flex flex-col sm:flex-row justify-center gap-4">
+        <a href="#products" class="bg-green-500 hover:bg-green-600 text-white px-8 py-4 rounded-xl font-semibold transition shadow-lg hover:shadow-xl">
+          <i class="fas fa-shopping-bag mr-2"></i>Lihat Produk
+        </a>
+        <a href="/orders/" class="bg-white/20 hover:bg-white/30 text-white px-8 py-4 rounded-xl font-semibold transition border border-white/30 hover:border-white">
+          <i class="fas fa-search mr-2"></i>Cek Pesanan
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Banner Carousel Section -->
+ <section class="py-6 bg-white">
+  <div class="max-w-7xl mx-auto px-4">
+    <div class="carousel-container relative">
+      
+      <!-- Slide 1 -->
+      <div class="carousel-slide active">
+        <div class="bg-gradient-to-r from-orange-400 to-yellow-500 rounded-xl p-8 shadow-lg flex flex-col md:flex-row items-center text-white">
+          <!-- Text -->
+          <div class="flex-1 text-center md:text-left">
+            <h2 class="text-2xl md:text-4xl font-bold mb-2">Diskon Spesial Akhir Tahun!</h2>
+            <p class="text-lg md:text-xl mb-4">Dapatkan iPhone terbaru dengan potongan harga hingga 30%</p>
+            <a href="#products" class="inline-block bg-white text-orange-500 hover:bg-gray-100 px-6 py-3 rounded-lg font-bold transition shadow-lg">
+              Lihat Promo
+            </a>
+          </div>
+          <!-- Image -->
+          <div class="flex-1 mt-6 md:mt-0">
+            <img src="https://images.unsplash.com/photo-1603791440384-56cd371ee9a7?auto=format&fit=crop&w=800&q=80" 
+                  alt="iPhone Promo" 
+                  class="mx-auto w-60 md:w-80 drop-shadow-2xl">
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="carousel-slide">
+        <div class="bg-gradient-to-r from-green-500 to-teal-600 rounded-xl p-8 shadow-lg flex flex-col md:flex-row items-center text-white">
+          <div class="flex-1 text-center md:text-left">
+            <h2 class="text-2xl md:text-4xl font-bold mb-2">Gratis Ongkir Se-Indonesia</h2>
+            <p class="text-lg md:text-xl mb-4">Belanja iPhone tanpa biaya pengiriman</p>
+            <a href="#products" class="inline-block bg-white text-green-600 hover:bg-gray-100 px-6 py-3 rounded-lg font-bold transition shadow-lg">
+              Belanja Sekarang
+            </a>
+          </div>
+          <div class="flex-1 mt-6 md:mt-0">
+             <img src="https://images.unsplash.com/photo-1603791440384-56cd371ee9a7?auto=format&fit=crop&w=800&q=80" 
+                  alt="iPhone Promo" 
+                  class="mx-auto w-60 md:w-80 drop-shadow-2xl">
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="carousel-slide">
+        <div class="bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl p-8 shadow-lg flex flex-col md:flex-row items-center text-white">
+          <div class="flex-1 text-center md:text-left">
+            <h2 class="text-2xl md:text-4xl font-bold mb-2">Garansi 2 Tahun</h2>
+            <p class="text-lg md:text-xl mb-4">Produk iPhone dengan garansi resmi panjang</p>
+            <a href="#products" class="inline-block bg-white text-purple-600 hover:bg-gray-100 px-6 py-3 rounded-lg font-bold transition shadow-lg">
+              Lihat Produk
+            </a>
+          </div>
+          <div class="flex-1 mt-6 md:mt-0">
+            <img src="https://images.unsplash.com/photo-1603791440384-56cd371ee9a7?auto=format&fit=crop&w=800&q=80" 
+                  alt="iPhone Promo" 
+                  class="mx-auto w-60 md:w-80 drop-shadow-2xl">
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigasi -->
+      <button class="carousel-nav prev">
+        <i class="fas fa-chevron-left text-gray-800"></i>
+      </button>
+      <button class="carousel-nav next">
+        <i class="fas fa-chevron-right text-gray-800"></i>
+      </button>
+      
+      <!-- Indikator -->
+      <div class="carousel-indicators">
+        <button class="carousel-indicator active"></button>
+        <button class="carousel-indicator"></button>
+        <button class="carousel-indicator"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 lg:px-0 py-8">
+    <div class="flex flex-col md:flex-row gap-8">
+
+      <!-- Desktop Sidebar -->
+      {% comment %} <aside id="desktop-sidebar" class="md:w-1/4 w-full hidden md:block">
+        <div class="sidebar-sticky">
+          <div class="bg-white rounded-xl shadow-md p-6 mb-6">
+            <h3 class="font-bold text-lg mb-4 text-gray-800">Kategori Produk</h3>
+            <ul class="space-y-2">
+              <li><a href="/items/" class="block py-2 px-3 rounded-lg hover:bg-gray-100 transition">Semua Produk</a></li>
+              <li><a href="/items/" class="block py-2 px-3 rounded-lg hover:bg-gray-100 transition">iPhone Terbaru</a></li>
+              <li><a href="/items/" class="block py-2 px-3 rounded-lg hover:bg-gray-100 transition">iPhone Bekas</a></li>
+              <li><a href="/items/" class="block py-2 px-3 rounded-lg hover:bg-gray-100 transition">iPhone Refurbished</a></li>
+              <li><a href="/items/" class="block py-2 px-3 rounded-lg hover:bg-gray-100 transition">Aksesoris</a></li>
+            </ul>
+          </div>
+          
+          <div class="bg-white rounded-xl shadow-md p-6">
+            <h3 class="font-bold text-lg mb-4 text-gray-800">Harga</h3>
+            <div class="space-y-2">
+              <label class="flex items-center">
+                <input type="checkbox" class="rounded text-primary focus:ring-primary">
+                <span class="ml-2 text-gray-700">Rp 0 - Rp 5.000.000</span>
+              </label>
+              <label class="flex items-center">
+                <input type="checkbox" class="rounded text-primary focus:ring-primary">
+                <span class="ml-2 text-gray-700">Rp 5.000.000 - Rp 10.000.000</span>
+              </label>
+              <label class="flex items-center">
+                <input type="checkbox" class="rounded text-primary focus:ring-primary">
+                <span class="ml-2 text-gray-700">Rp 10.000.000 - Rp 15.000.000</span>
+              </label>
+              <label class="flex items-center">
+                <input type="checkbox" class="rounded text-primary focus:ring-primary">
+                <span class="ml-2 text-gray-700">Rp 15.000.000+</span>
+              </label>
+            </div>
+          </div>
+          
+          
+        </div>
+      </aside>
+       {% endcomment %}
+
+      <!-- Main Content Area -->
+      <div class="w-full  mt-10 px-4 md:px-0">
+        <!-- Produk Unggulan -->
+        <section id="products" class="mb-16">
+            <div class="flex justify-between items-center mb-6">
+            <h2 class="text-xl sm:text-2xl md:text-3xl font-bold text-gray-800">Produk Unggulan</h2>
+            <button id="mobile-filter-btn" class="md:hidden bg-primary text-white px-3 py-2 rounded-lg text-sm flex items-center gap-2">
+                <i class="fas fa-filter"></i> Filter
+            </button>
+            </div>
+            
+            {% if products %}
+            <!-- GRID PRODUK -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
+            {% for product in products %}
+               <div class="product-card w-full  rounded-md shadow-md hover:shadow-xl transition-all transform  hover:scale-[1] flex flex-col h-full "> 
+
+                <!-- Gambar produk -->
+                <div class="relative flex items-center justify-center h-44 sm:h-52 lg:h-64 bg-slate-200 w-full rounded-md rounded-b-n overflow-hidden">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}" 
+                            class="max-h-44 lg:max-h-60 object-cover mx-auto rounded-md transition-transform duration-300 hover:scale-105" />
+                    {% else %}
+                        <i class="fas fa-mobile-alt text-5xl sm:text-6xl lg:text-7xl text-indigo-400"></i>
+                    {% endif %}
+                </div>
+                
+                <!-- Konten produk -->
+                <div class="pt-5 flex flex-col flex-grow p-4 sm:p-5 lg:p-7">
+                    <h3 class="font-semibold text-base sm:text-lg lg:text-xl text-gray-900 mb-3 leading-snug line-clamp-2">
+                        {{ product.name }}
+                    </h3>
+                    
+                    <!-- Spesifikasi -->
+                    <div class="flex flex-wrap gap-2 mb-4 text-[11px] sm:text-sm ">
+                        {% if product.ram %}
+                            <span class="bg-gray-100 text-gray-700 px-2 py-1 rounded-md">{{ product.ram }}</span>
+                        {% endif %}
+                        {% if product.memory %}
+                            <span class="bg-gray-100 text-gray-700 px-2 py-1 rounded-md">{{ product.memory }}</span>
+                        {% endif %}
+                        {% if product.color %}
+                            <span class="bg-gray-100 text-gray-700 px-2 py-1 rounded-md">{{ product.color }}</span>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Harga & stok -->
+                    <div class="mt-auto">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-md sm:text-lg lg:text-xl font-bold text-black">
+                                Rp{{ product.price|floatformat:0|intcomma|default:"0" }}
+                            </span>
+                            <div class="flex items-center text-xs sm:text-sm lg:text-base font-medium">
+                                {% if product.stock <= 5 and product.stock > 0 %}
+                                    <span class="text-yellow-600 flex items-center">
+                                    <i class="fas fa-exclamation-triangle mr-1"></i> tersisa {{ product.stock }}
+                                    </span>
+                                {% elif product.stock == 0 %}
+                                <span class="text-red-600 font-bold">Habis</span>
+                                {% else %}
+                                    <span class="text-green-600 flex items-center">
+                                    <i class="fas fa-check-circle mr-1"></i> tersisa {{ product.stock }}
+                                    </span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <!-- Tombol aksi -->
+                        <div class="flex space-x-3">
+                            {% if product.stock == 0  %}
+                            <p 
+                               class="flex-1 bg-slate-200  text-black/50 text-center py-2.5 rounded-xl text-sm sm:text-base font-semibold shadow-md transition">
+                                Beli
+                           </p>
+                            <a href="{% url 'items:detailproduct' product.id_product %}" 
+                              class="px-3 sm:px-4 bg-gray-100 hover:bg-gray-200 text-gray-800 rounded-xl flex items-center justify-center text-sm shadow">
+                                <i class="fas fa-info-circle"></i>
+                            </a>
+                            {% else %}
+                            <form action="{% url 'orders:index' product.id_product %}" method="post" class = "flex-1  bg-primary hover:bg-[#2a5a8a] text-white text-center py-2.5 rounded-md text-sm sm:text-base font-semibold shadow-md transition">
+                              {% csrf_token %}
+                              <button
+                                class="w-full rounded-md">
+                                  Beli
+                              </button>
+                            </form>
+                            <a href="{% url 'items:detailproduct' product.id_product %}" 
+                                class="px-3 sm:px-4 bg-gray-100 hover:bg-gray-200 text-gray-800 rounded-md flex items-center justify-center text-sm shadow">
+                                  <i class="fas fa-info-circle"></i>
+                            </a>
+                            {% endif %}
+                           
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {% endfor %}
+            </div>
+            {% else %}
+              <div class="text-center py-12">
+                <i class="fas fa-mobile-alt text-5xl text-gray-300 mb-4"></i>
+                <h3 class="text-lg md:text-xl font-semibold text-gray-600">Belum ada produk tersedia</h3>
+                <p class="text-gray-500 mt-2">Produk akan segera ditambahkan</p>
+              </div>
+            {% endif %}
+            
+            {% if products|length > 8 %}
+            <div class="text-center mt-8">
+            <button class="bg-primary hover:bg-[#2a5a8a] text-white px-6 py-2 rounded-lg font-medium">
+                Tampilkan Lebih Banyak
+            </button>
+            </div>
+            {% endif %}
+        </section>
+      </div>
+
+    </div>
+  </main>
+
+{% endblock content %}
